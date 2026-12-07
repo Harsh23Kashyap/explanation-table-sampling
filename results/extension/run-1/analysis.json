@@ -1,0 +1,51 @@
+{
+ "exact_gain_k": 5758.080845104654,
+ "s16": {
+  "ratio": {
+   "n": 10,
+   "mean": 0.9954933932423099,
+   "ci95": [
+    0.986140908861843,
+    1.0048458776227767
+   ],
+   "half_width": 0.009352484380466843,
+   "verdict": "inconclusive (CI half-width above the precision floor)"
+  },
+  "missed_iterations": 110,
+  "iterations": 190,
+  "median_gain_ratio_on_missed": 0.7388569212510365,
+  "flashlight_gain_k10_mean": 4889.082416984043,
+  "flashlight_gain_k_mean": 5732.1314390567795,
+  "seeds_above_tree": {
+   "10": 0,
+   "20": 10
+  },
+  "n_seeds": 10
+ },
+ "s4": {
+  "ratio": {
+   "n": 10,
+   "mean": 0.9881232612054873,
+   "ci95": [
+    0.9674943346167985,
+    1.0087521877941763
+   ],
+   "half_width": 0.020628926588688874,
+   "verdict": "inconclusive (CI half-width above the precision floor)"
+  },
+  "missed_iterations": 158,
+  "iterations": 190,
+  "median_gain_ratio_on_missed": 0.4878937843323192,
+  "flashlight_gain_k10_mean": 5098.394611607214,
+  "flashlight_gain_k_mean": 5689.69362294966,
+  "seeds_above_tree": {
+   "10": 5,
+   "20": 8
+  },
+  "n_seeds": 10
+ },
+ "tree_gain": {
+  "10": 5108.79519418006,
+  "20": 5505.113573835066
+ }
+}

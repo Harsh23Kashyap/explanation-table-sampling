@@ -1,0 +1,17 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/receipted.py ./results/receipts/extension-run-1.json.gz 3000 -- ./environment/.venv/bin/python ./scripts/run_extension.py; then the same wrapper with receipt analysis-run-1.json.gz around scripts/analyze_extension.py results/extension/run-1",
+ "started": "2026-12-02T03:30:35+0530",
+ "finished": "2026-12-02T03:31:37+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/run-1/results.json",
+  "results/extension/run-1/progress.jsonl",
+  "results/extension/run-1/analysis.json",
+  "results/extension-run-1.log",
+  "results/receipts/extension-run-1.json.gz",
+  "results/receipts/analysis-run-1.json.gz"
+ ],
+ "receipts": 2,
+ "primary_result": "R (Flashlight s = 16 over exact greedy, k = 20) mean 0.9955, 95% CI [0.9861, 1.0048], half-width 0.0094 over 10 seeds; above the 0.005 precision floor, so the sealed verdict is inconclusive and the tie target is missed."
+}

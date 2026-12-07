@@ -1,0 +1,224 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "At 20 patterns on the 32,561-row Adult table, Flashlight with a 16-row sample kept a mean of 0.9955 of exact greedy's information gain, 95% interval [0.9861, 1.0048] over 10 seeds.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/s16/ratio/mean",
+    "results/extension/run-1/analysis.json#/s16/ratio/ci95",
+    "results/extension/run-1/analysis.json#/s16/ratio/n",
+    "results/extension/run-1/results.json#/rows"
+   ],
+   "display_values": [
+    "20",
+    "32,561",
+    "16",
+    "0.9955",
+    "0.9861",
+    "1.0048",
+    "10"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The interval half-width was 0.0094, above the sealed 0.005 floor, so the result is inconclusive and no seeds were added.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/s16/ratio/half_width",
+    "results/extension/run-1/analysis.json#/s16/ratio/verdict",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "0.0094",
+    "0.005"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Exact greedy over all 436,414 patterns reached 5,758 nats at 20 patterns, against a Flashlight mean of 5,732 nats.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/exact_gain_k",
+    "results/extension/run-1/analysis.json#/s16/flashlight_gain_k_mean",
+    "results/extension-validation.json#/checks/2"
+   ],
+   "display_values": [
+    "436,414",
+    "5,758",
+    "20",
+    "5,732"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "In 110 of 190 Flashlight iterations the exact best pattern was outside the sample's cube; the median gain ratio of the chosen substitute on those was 0.739.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/s16/missed_iterations",
+    "results/extension/run-1/analysis.json#/s16/iterations",
+    "results/extension/run-1/analysis.json#/s16/median_gain_ratio_on_missed"
+   ],
+   "display_values": [
+    "110",
+    "190",
+    "0.739"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "With a 4-row sample the ratio was 0.9881, 95% interval [0.9675, 1.0088], also inconclusive; the best pattern was missed in 158 of 190 iterations, median ratio 0.488.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/s4/ratio/mean",
+    "results/extension/run-1/analysis.json#/s4/ratio/ci95",
+    "results/extension/run-1/analysis.json#/s4/missed_iterations",
+    "results/extension/run-1/analysis.json#/s4/median_gain_ratio_on_missed"
+   ],
+   "display_values": [
+    "4",
+    "0.9881",
+    "0.9675",
+    "1.0088",
+    "158",
+    "190",
+    "0.488"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Against scikit-learn trees with the same number of leaves, Flashlight (16-row sample) was above the tree in 10 of 10 seeds at 20 patterns (5,732 against 5,505 nats) and 0 of 10 at 10 patterns (4,889 against 5,109 nats).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/s16/seeds_above_tree",
+    "results/extension/run-1/analysis.json#/tree_gain",
+    "results/extension/run-1/analysis.json#/s16/flashlight_gain_k10_mean"
+   ],
+   "display_values": [
+    "16",
+    "10",
+    "20",
+    "5,732",
+    "5,505",
+    "0",
+    "4,889",
+    "5,109"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Exact greedy at 10 patterns was also below the tree, at 4,816 nats.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/results.json#/exact/9/info_gain"
+   ],
+   "display_values": [
+    "10",
+    "4,816"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "On the 16,281-row development file adult.test, Flashlight beat the tree in 10 of 10 seeds at both 10 and 20 patterns.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/dev-baseline/dev_results.json"
+   ],
+   "display_values": [
+    "16,281",
+    "10",
+    "20"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The k = 10 difference from the paper is most likely a difference in setup: the paper tuned Weka J48 trees over a grid, while these trees cap scikit-learn binary splits by leaf count.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "10"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "At 10 patterns the Flashlight mean is 4,889 nats or 7,053 bits; the paper plots about 7,000, so bits fit within 1% and nats are 30% off. The unit is a guess.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/s16/flashlight_gain_k10_mean",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "10",
+    "4,889",
+    "7,053",
+    "7,000",
+    "1%",
+    "30%"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The reimplementation gives 436,414 non-empty patterns on adult.data, the count printed in the paper.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks/2"
+   ],
+   "display_values": [
+    "436,414"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "A separate validator passed 24 of 24 checks and rejected 8 of 8 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "24",
+    "8"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "A clean rerun of every arm matched with 0 differences at a 1e-9 tolerance outside wall time.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/differences",
+    "results/rerun.json#/max_abs_per_seed_R_difference"
+   ],
+   "display_values": [
+    "0",
+    "1e-9"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "The authors release no code; the method was reimplemented from Section 2 of the paper.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "SOURCES.md"
+   ],
+   "display_values": [
+    "2"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Not run: more seeds (excluded by the sealed protocol), a J48 grid matching the paper, and a novelty search.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "48"
+   ]
+  }
+ ]
+}

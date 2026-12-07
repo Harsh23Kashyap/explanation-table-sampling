@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>The cost of sampling in Flashlight explanation tables</title>
+  <meta name="description" content="An independent reimplementation of Flashlight explanation tables on the UCI Adult table, measuring how much information a 16-row sample gives up against exact greedy search.">
+  <script type="module" crossorigin src="/explanation-table-sampling/assets/main-yumvQgCJ.js"></script>
+  <link rel="stylesheet" crossorigin href="/explanation-table-sampling/assets/main-CgODnmwi.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. Check your connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <header class="lead">
+        <div class="lead-text">
+          <p class="venue">An independent study of Explanation Tables, IEEE Data Engineering Bulletin, 2018</p>
+          <h1>How much does Flashlight give up by searching only patterns seen in a 16-row sample?</h1>
+          <p>An explanation table is a short list of patterns over categorical attributes, each with a count and the share of rows where the outcome holds. The paper builds these tables greedily, adding the pattern that most improves a maximum-entropy estimate of the outcome, and reports that on the Adult census table they carry more information about income than decision trees of the same size. Its Flashlight algorithm keeps the search cheap by only considering patterns that match rows of a small random sample.</p>
+          <section class="headline" aria-labelledby="h-headline">
+            <h2 id="h-headline">Our measurement on the full Adult table, 32,561 rows, 20 patterns</h2>
+            <p class="figure"><span class="big">0.9955</span> of exact greedy's information gain, kept on average by Flashlight with a 16-row sample, 95% interval [0.9861, 1.0048] over 10 seeds.</p>
+            <p>The interval half-width is 0.0094, above the 0.005 floor we sealed before the run, so the result is inconclusive: it neither confirms nor rules out a tie.</p>
+            <p class="control">Control beside it: exact greedy over all 436,414 patterns reached 5,758 nats; the Flashlight mean was 5,732 nats.</p>
+          </section>
+          <p><a class="action" href="#explorer">Open the run explorer</a></p>
+        </div>
+        <figure class="lead-example" aria-labelledby="h-example">
+          <figcaption id="h-example">A saved pattern from the seed 10 run, full table</figcaption>
+          <div id="example"></div>
+          <p class="note">A star means any value. This is the second pattern both Flashlight and exact greedy chose.</p>
+        </figure>
+      </header>
+
+      <section class="half" aria-labelledby="h-paper">
+        <h2 id="h-paper">The paper: explanation tables and Flashlight</h2>
+        <div class="cols">
+          <section aria-labelledby="h-aim">
+            <h3 id="h-aim">What it set out to do</h3>
+            <p>Give analysts a compact, readable summary of which attribute combinations go with a binary outcome, and build it fast enough to use on large tables. The paper compares the information such a table carries with that of a decision tree with the same number of leaves.</p>
+          </section>
+          <section aria-labelledby="h-method">
+            <h3 id="h-method">The method in plain terms</h3>
+            <p>Start from the all-stars pattern. At each step, estimate the outcome for every row with maximum entropy given the patterns so far, then add the pattern whose true average differs most from that estimate, weighted by its count. Information gain measures how much closer the estimate gets to the real outcomes. Exact greedy scores every pattern; Flashlight scores only the patterns that match at least one row in a fresh random sample, the sample's cube.</p>
+          </section>
+        </div>
+        <section aria-labelledby="h-repro">
+          <h3 id="h-repro">What we reproduced on adult.data and how close we came</h3>
+          <ul>
+            <li>The authors release no code; the method was reimplemented from Section 2 of the paper.</li>
+            <li>The reimplementation gives 436,414 non-empty patterns on adult.data, the count printed in the paper.</li>
+            <li>At 10 patterns the Flashlight mean is 4,889 nats or 7,053 bits; the paper plots about 7,000, so bits fit within 1% and nats are 30% off. The paper does not state the log base, so the unit is a guess.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="h-dev">
+          <h3 id="h-dev">Development file adult.test, 16,281 rows: ordering against trees</h3>
+          <p>On this file Flashlight beat the scikit-learn tree in 10 of 10 seeds at both 10 and 20 patterns, the same ordering as the paper.</p>
+        </section>
+      </section>
+
+      <section class="half" aria-labelledby="h-ours">
+        <h2 id="h-ours">Our study: the cost of sampling on the full table, 32,561 rows</h2>
+        <p>The extension asks how close Flashlight comes to exact greedy search, which uses the same gain formula and data but scores all 436,414 patterns. The measure is the ratio of Flashlight's information gain to exact greedy's at 20 patterns, over seeds 10 to 19.</p>
+        <div class="cols">
+          <section aria-labelledby="h-s16">
+            <h3 id="h-s16">16-row sample, 20 patterns</h3>
+            <p>Mean ratio 0.9955, 95% interval [0.9861, 1.0048] over 10 seeds. The half-width of 0.0094 is above the sealed 0.005 floor, so the verdict is inconclusive and no seeds were added.</p>
+          </section>
+          <section aria-labelledby="h-mech">
+            <h3 id="h-mech">16-row sample, all 190 iterations</h3>
+            <p>In 110 of 190 iterations the exact best pattern was outside the sample's cube. On those, the pattern Flashlight chose instead had a median of 0.739 of the best pattern's approximate gain.</p>
+          </section>
+          <section aria-labelledby="h-s4">
+            <h3 id="h-s4">4-row sample, 20 patterns</h3>
+            <p>Mean ratio 0.9881, 95% interval [0.9675, 1.0088], also inconclusive. The best pattern was missed in 158 of 190 iterations, with a median ratio of 0.488.</p>
+          </section>
+        </div>
+        <section aria-labelledby="h-trees">
+          <h3 id="h-trees">Against scikit-learn trees capped by leaf count, full table</h3>
+          <p>With a 16-row sample Flashlight was above the tree in 10 of 10 seeds at 20 patterns (5,732 against 5,505 nats) and in 0 of 10 at 10 patterns (4,889 against 5,109 nats). Exact greedy at 10 patterns was also below the tree, at 4,816 nats.</p>
+          <p>This differs from the paper's ordering at 10 patterns, and most likely comes from the tree setup: the paper tuned Weka J48 trees over a grid, while these trees cap scikit-learn binary splits by leaf count. A J48 grid was not run.</p>
+        </section>
+        <section aria-labelledby="h-checks">
+          <h3 id="h-checks">Checks on the full-table run</h3>
+          <p>A separate validator that shares no code with the runner passed 24 of 24 checks and rejected 8 of 8 planted corruptions. A clean rerun of every arm matched with 0 differences outside wall time.</p>
+        </section>
+      </section>
+
+      <section id="explorer" class="explorer" aria-labelledby="h-explorer" tabindex="-1">
+        <h2 id="h-explorer">Run explorer: one Flashlight seed on the full table</h2>
+        <p>Pick a sample size and a seed. The table lists the patterns that run chose, marks where exact greedy chose the same pattern and where the best pattern was outside the sample, and the chart compares the run's information gain with exact greedy and the trees.</p>
+        <div class="controls">
+          <fieldset>
+            <legend>Sample size</legend>
+            <div id="sizes" class="choice-row"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Seed</legend>
+            <div id="seeds" class="choice-row"></div>
+          </fieldset>
+        </div>
+        <div class="explore-grid">
+          <figure class="chart-box" aria-labelledby="chart-cap">
+            <figcaption id="chart-cap">Information gain in nats against number of patterns, full table</figcaption>
+            <div id="chart" class="scroll-region" role="region" aria-label="Information gain chart" tabindex="0"></div>
+            <ul class="legend" aria-label="Chart legend">
+              <li><span class="key key-exact" aria-hidden="true"></span>Exact greedy</li>
+              <li><span class="key key-flash" aria-hidden="true"></span>Selected Flashlight run</li>
+              <li><span class="key key-tree" aria-hidden="true"></span>Tree with that many leaves</li>
+            </ul>
+          </figure>
+          <aside class="compare" aria-labelledby="h-compare">
+            <h3 id="h-compare">Selected run against the controls</h3>
+            <dl id="compare" class="pair-list"></dl>
+            <div class="play-row">
+              <button id="play" type="button">Play</button>
+              <button id="reset" type="button">Show all</button>
+              <span id="playstate" aria-live="polite">paused</span>
+            </div>
+            <button id="export" type="button" class="primary">Export this comparison (JSON)</button>
+            <p class="note">The export carries the package version, the data hash and the claim ids it rests on; <code>tools/check_export.py</code> checks it against the saved data.</p>
+          </aside>
+        </div>
+        <div class="scroll-region table-wrap" role="region" aria-labelledby="table-cap" tabindex="0">
+          <table id="patterns">
+            <caption id="table-cap">Patterns chosen by the selected run, full table</caption>
+            <thead id="patterns-head"></thead>
+            <tbody id="patterns-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-labelledby="h-more">
+        <h2 id="h-more">Methods, limits, evidence and sources</h2>
+        <details>
+          <summary>Methods</summary>
+          <p>Eight categorical Adult attributes, with "?" kept as a value, and income above 50K as the outcome. Natural logs. Exact greedy and Flashlight share one gain formula and one iterative-scaling solver. Trees are scikit-learn trees on one-hot columns with the leaf count set to the number of patterns. The protocol, code and lockfile were sealed before the run.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li>One table (Adult), the paper's sample size of 16 plus a smaller one of 4, 20 patterns, and 10 seeds per arm.</li>
+            <li>The tree arm differs from the paper's J48 grid, so the tree comparison is not a replication of the paper's figure.</li>
+            <li>Not run: more seeds (excluded by the sealed protocol), a J48 grid matching the paper, and a novelty search.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence: every claim on this page</summary>
+          <ol id="claims" class="claims"></ol>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>El Gebaly, Feng, Golab, Korn and Srivastava, "Explanation Tables", IEEE Data Engineering Bulletin 41(3), 2018.</li>
+            <li>Adult data set, UCI Machine Learning Repository, CC BY 4.0.</li>
+            <li>All code on this page is our own reimplementation; no author code was used.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Explanation Tables (El Gebaly, Feng, Golab, Korn and Srivastava); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/explanation-table-sampling">Source and supplied research evidence</a></p></body>
+</html>

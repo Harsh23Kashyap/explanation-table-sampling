@@ -1,0 +1,39 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from uv.lock, no rebuild); PYTHONDONTWRITEBYTECODE=1, python -B, PYTHONNOUSERSITE=1; no result cache exists in the runner, and the runner refuses to reuse a run directory",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 ./environment/.venv/bin/python -B ./scripts/run_extension.py --run rerun-1",
+  "PYTHONDONTWRITEBYTECODE=1 ./environment/.venv/bin/python -B ./scripts/analyze_extension.py ./results/extension/rerun-1",
+  "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python -B ./validate/validate_extension.py . rerun-1 ./results/rerun-1-validation.json"
+ ],
+ "methods_rerun": [
+  "exact greedy (1 run)",
+  "Flashlight s = 16 seeds 10 to 19",
+  "Flashlight s = 4 seeds 10 to 19",
+  "scikit-learn trees, 2 to 20 leaves (control for the paper ordering)"
+ ],
+ "run_directories": {
+  "original": "results/extension/run-1",
+  "rerun": "results/extension/rerun-1"
+ },
+ "compared": [
+  "results.json: every field of exact, flashlight (patterns, approx_gain, info_gain, exact_argmax_in_sample_cube, exact_argmax_gain), trees, rows, data_sha256",
+  "analysis.json: every field",
+  "progress.jsonl: every event outside seconds",
+  "per-seed R for 20 runs"
+ ],
+ "excluded_fields": [
+  "seconds (wall time)"
+ ],
+ "tolerances": {
+  "floats": "1e-9 relative (PROTOCOL.md Rerun tolerance: R to 1e-9 per seed)",
+  "integers, strings, patterns, labels": "exact"
+ },
+ "max_abs_per_seed_R_difference": 0.0,
+ "rerun_validation": {
+  "record": "results/rerun-1-validation.json",
+  "passed": true
+ },
+ "matched": true,
+ "differences": []
+}

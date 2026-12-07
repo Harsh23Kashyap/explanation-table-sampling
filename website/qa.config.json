@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-134-explorer"],
+  "steps": [
+    {"name": "choose the 4-row sample", "actions": [{"click": "[data-size='4']"}], "expect": [{"text": ["#compare", "4-row sample, seed"]}]},
+    {"name": "choose seed 13", "actions": [{"click": "[data-seed='13']"}], "expect": [{"text": ["#compare", "seed 13"]}, {"count": ["#patterns-body tr", 20]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"count": ["#patterns-body tr", 20]}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"click": "[data-seed='15']"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

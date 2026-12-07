@@ -1,0 +1,22 @@
+{"event": "loaded", "rows": 32561, "tuples": 8688, "patterns": 436414}
+{"event": "exact", "seconds": 1.6, "gain_k": 5758.080845104654}
+{"event": "flashlight", "sample_size": 16, "seed": 10, "seconds": 1.7, "gain_k": 5610.1242670894335}
+{"event": "flashlight", "sample_size": 16, "seed": 11, "seconds": 1.7, "gain_k": 5635.4876104512}
+{"event": "flashlight", "sample_size": 16, "seed": 12, "seconds": 1.7, "gain_k": 5681.18793791329}
+{"event": "flashlight", "sample_size": 16, "seed": 13, "seconds": 1.7, "gain_k": 5732.940658016374}
+{"event": "flashlight", "sample_size": 16, "seed": 14, "seconds": 1.6, "gain_k": 5762.571357556482}
+{"event": "flashlight", "sample_size": 16, "seed": 15, "seconds": 1.7, "gain_k": 5814.527213983334}
+{"event": "flashlight", "sample_size": 16, "seed": 16, "seconds": 1.6, "gain_k": 5843.190631433106}
+{"event": "flashlight", "sample_size": 16, "seed": 17, "seconds": 1.7, "gain_k": 5769.176743125012}
+{"event": "flashlight", "sample_size": 16, "seed": 18, "seconds": 1.7, "gain_k": 5772.9976081642235}
+{"event": "flashlight", "sample_size": 16, "seed": 19, "seconds": 1.6, "gain_k": 5699.110362835338}
+{"event": "flashlight", "sample_size": 4, "seed": 10, "seconds": 2.9, "gain_k": 5738.835646110105}
+{"event": "flashlight", "sample_size": 4, "seed": 11, "seconds": 4.1, "gain_k": 5796.6905082745525}
+{"event": "flashlight", "sample_size": 4, "seed": 12, "seconds": 3.0, "gain_k": 5793.915234303724}
+{"event": "flashlight", "sample_size": 4, "seed": 13, "seconds": 1.7, "gain_k": 5491.567555629665}
+{"event": "flashlight", "sample_size": 4, "seed": 14, "seconds": 1.6, "gain_k": 5397.126514787429}
+{"event": "flashlight", "sample_size": 4, "seed": 15, "seconds": 3.1, "gain_k": 5801.957707292177}
+{"event": "flashlight", "sample_size": 4, "seed": 16, "seconds": 2.3, "gain_k": 5640.052070758982}
+{"event": "flashlight", "sample_size": 4, "seed": 17, "seconds": 1.7, "gain_k": 5729.133266790253}
+{"event": "flashlight", "sample_size": 4, "seed": 18, "seconds": 3.2, "gain_k": 5945.819227596185}
+{"event": "flashlight", "sample_size": 4, "seed": 19, "seconds": 2.4, "gain_k": 5561.838497953524}

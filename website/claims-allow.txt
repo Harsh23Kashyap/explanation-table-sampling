@@ -1,0 +1,11 @@
+# Structural tokens, not measurements, written the way prt claims_scan extracts them.
+# Publication year, volume and issue in the paper citation.
+2018
+41
+3
+# Seed range label "seeds 10 to 19" (10 is in claim C1).
+19
+# Confidence level of the intervals quoted from claims C1 and C5.
+95
+# License version: CC BY 4.0.
+4.0

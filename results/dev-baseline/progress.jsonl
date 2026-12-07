@@ -1,0 +1,12 @@
+{"event": "loaded", "rows": 16281, "tuples": 5335, "input_sha256": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05"}
+{"event": "exact", "seconds": 2.0}
+{"event": "flashlight", "seed": 0, "seconds": 2.1, "gain_k": 2983.508264065018}
+{"event": "flashlight", "seed": 1, "seconds": 2.2, "gain_k": 2977.5331647540916}
+{"event": "flashlight", "seed": 2, "seconds": 2.0, "gain_k": 2948.603563586411}
+{"event": "flashlight", "seed": 3, "seconds": 2.1, "gain_k": 2952.9964655239455}
+{"event": "flashlight", "seed": 4, "seconds": 2.0, "gain_k": 2958.0129655736764}
+{"event": "flashlight", "seed": 5, "seconds": 2.0, "gain_k": 2959.8411737081206}
+{"event": "flashlight", "seed": 6, "seconds": 2.1, "gain_k": 2978.851647788524}
+{"event": "flashlight", "seed": 7, "seconds": 2.1, "gain_k": 2957.1715551635225}
+{"event": "flashlight", "seed": 8, "seconds": 2.1, "gain_k": 2959.025806157524}
+{"event": "flashlight", "seed": 9, "seconds": 2.2, "gain_k": 2933.3401725593085}

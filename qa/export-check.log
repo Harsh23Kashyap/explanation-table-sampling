@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/flashlight-s16-seed15.json"
+exit 0
+export check PASS (s=16, seed=15)
+

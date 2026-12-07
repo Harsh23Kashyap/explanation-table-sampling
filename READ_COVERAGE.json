@@ -1,0 +1,52 @@
+{
+ "paper": {
+  "title": "Explanation Tables",
+  "version": "IEEE Data Engineering Bulletin 41(3):43-51, September 2018",
+  "url": "http://sites.computer.org/debull/A18sept/p43.pdf",
+  "pdf_sha256": "f4961445e5f7a6b6d58ea40610aeeb8ccb2ce167e67f09f8a530b1ad0f53e226"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Explanation Tables",
+  "2.1 Computing Explanation Tables",
+  "2.2 Sampling to Improve Efficiency",
+  "3 Experimental Results",
+  "4 Discussion",
+  "Tables 1 to 5",
+  "Figure 1"
+ ],
+ "pages_total": 9,
+ "pages_read": 8,
+ "pages_skimmed": 1,
+ "figures_total": 1,
+ "figures_inspected": [
+  "Figure 1 (page 50, rendered as image at 110 dpi)"
+ ],
+ "code": {
+  "repo": "none released",
+  "commit": "",
+  "license": "",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "Upgrade dataset",
+   "reason": "airline ticket records from diditclear.com, no public download"
+  },
+  {
+   "path": "https://github.com/lvhimabindu/interpretable_decision_sets",
+   "reason": "IDS baseline; paper reports runs of one to three hours per setting, outside the time box"
+  },
+  {
+   "path": "SURPRISE and Cover baselines",
+   "reason": "authors' own C++ and summarization implementations not released"
+  }
+ ],
+ "open_questions": [
+  "Which 8 Adult attributes the paper used, and whether continuous attributes (age, hours) were dropped or binned",
+  "Whether information gain is reported in nats or bits (log base not stated)",
+  "How decision tree leaf counts map to the scikit-learn parameters versus Weka J48 confidence and minimum leaf size"
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/rerun-1/results.json": "0c844dba5465334f4967963e8e7caca295a7ea5ce55278ebbc743cc69863a03f",
+  "results/extension/rerun-1/analysis.json": "28320544e030a008f16bf80b1943eee59f33dc409a9bc9d1d99b9ef021a27110",
+  "results/extension/rerun-1/progress.jsonl": "a11f60517252a1b86e29ad077cda1c1feab856c0f214a14421b8d0addbe85f7f",
+  "../../cache/datasets/uci-adult/adult.data": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "data sha256 is the sealed adult.data hash",
+   "ok": true,
+   "detail": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d"
+  },
+  {
+   "name": "row count recomputed from adult.data",
+   "ok": true,
+   "detail": "32561 vs 32561"
+  },
+  {
+   "name": "tuple and pattern counts recomputed (8688 tuples, 436,414 patterns as in the paper)",
+   "ok": true,
+   "detail": "progress 8688/436414, recomputed 8688/436414"
+  },
+  {
+   "name": "k is 20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: Flashlight runs are exactly sizes 16 and 4 x seeds 10 to 19, in order, no development seeds",
+   "ok": true,
+   "detail": "20 runs"
+  },
+  {
+   "name": "exact trace: k = 1..20, root first, 20 distinct patterns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every Flashlight trace: k = 1..20, root first, 20 distinct patterns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "exact trace info_gain recomputed at every k (rel tol 1e-4)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "Flashlight info_gain recomputed at k = 10 and k = 20 for 20 traces (rel tol 1e-4)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "progress.jsonl gain_k matches each trace's k = 20 gain exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "s16: R mean, CI and verdict recomputed from recomputed gains (tol 1e-4)",
+   "ok": true,
+   "detail": "mean 0.995493 CI [0.986141, 1.004846] half 0.009352"
+  },
+  {
+   "name": "s16: analysis.json R equals the statistic from recorded gains (tol 1e-9)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "s16: missed-iteration count, iteration count and median gain ratio recounted",
+   "ok": true,
+   "detail": "110 of 190, median 0.7388569212510365"
+  },
+  {
+   "name": "s16: in-cube iterations have approx_gain equal to exact_argmax_gain, missed ones lower",
+   "ok": true,
+   "detail": "80 in-cube"
+  },
+  {
+   "name": "s16: seeds above the tree at k = 10 and 20 recounted",
+   "ok": true,
+   "detail": "{'10': 0, '20': 10}"
+  },
+  {
+   "name": "s16: k = 10 and k = 20 mean gains recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "s4: R mean, CI and verdict recomputed from recomputed gains (tol 1e-4)",
+   "ok": true,
+   "detail": "mean 0.988123 CI [0.967494, 1.008752] half 0.020629"
+  },
+  {
+   "name": "s4: analysis.json R equals the statistic from recorded gains (tol 1e-9)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "s4: missed-iteration count, iteration count and median gain ratio recounted",
+   "ok": true,
+   "detail": "158 of 190, median 0.4878937843323192"
+  },
+  {
+   "name": "s4: in-cube iterations have approx_gain equal to exact_argmax_gain, missed ones lower",
+   "ok": true,
+   "detail": "32 in-cube"
+  },
+  {
+   "name": "s4: seeds above the tree at k = 10 and 20 recounted",
+   "ok": true,
+   "detail": "{'10': 5, '20': 8}"
+  },
+  {
+   "name": "s4: k = 10 and k = 20 mean gains recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis exact_gain_k recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trees: leaf counts 2 to 20, leaves equal to the request",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two Flashlight runs",
+   "rejected": true,
+   "failed_checks": [
+    "split: Flashlight runs are exactly sizes 16 and 4 x seeds 10 to 19, in order, no development seeds",
+    "progress.jsonl gain_k matches each trace's k = 20 gain exactly"
+   ]
+  },
+  {
+   "name": "reorder: swap patterns 5 and 15 within one trace",
+   "rejected": true,
+   "failed_checks": [
+    "every Flashlight trace: k = 1..20, root first, 20 distinct patterns",
+    "Flashlight info_gain recomputed at k = 10 and k = 20 for 20 traces (rel tol 1e-4)",
+    "s16: k = 10 and k = 20 mean gains recomputed"
+   ]
+  },
+  {
+   "name": "score change: k = 20 gain of one seed up 0.1%",
+   "rejected": true,
+   "failed_checks": [
+    "Flashlight info_gain recomputed at k = 10 and k = 20 for 20 traces (rel tol 1e-4)",
+    "progress.jsonl gain_k matches each trace's k = 20 gain exactly",
+    "s16: analysis.json R equals the statistic from recorded gains (tol 1e-9)"
+   ]
+  },
+  {
+   "name": "score change: primary mean in analysis.json up 1e-6",
+   "rejected": true,
+   "failed_checks": [
+    "s16: analysis.json R equals the statistic from recorded gains (tol 1e-9)"
+   ]
+  },
+  {
+   "name": "membership change: drop one s = 16 seed",
+   "rejected": true,
+   "failed_checks": [
+    "split: Flashlight runs are exactly sizes 16 and 4 x seeds 10 to 19, in order, no development seeds",
+    "progress.jsonl gain_k matches each trace's k = 20 gain exactly",
+    "s16: R mean, CI and verdict recomputed from recomputed gains (tol 1e-4)",
+    "s16: analysis.json R equals the statistic from recorded gains (tol 1e-9)"
+   ]
+  },
+  {
+   "name": "membership change: replace one pattern in a trace",
+   "rejected": true,
+   "failed_checks": [
+    "Flashlight info_gain recomputed at k = 10 and k = 20 for 20 traces (rel tol 1e-4)",
+    "s16: R mean, CI and verdict recomputed from recomputed gains (tol 1e-4)",
+    "s16: k = 10 and k = 20 mean gains recomputed"
+   ]
+  },
+  {
+   "name": "label flip: one in-cube iteration marked missed",
+   "rejected": true,
+   "failed_checks": [
+    "s16: missed-iteration count, iteration count and median gain ratio recounted",
+    "s16: in-cube iterations have approx_gain equal to exact_argmax_gain, missed ones lower"
+   ]
+  },
+  {
+   "name": "label flip: one seed relabelled to development seed 3",
+   "rejected": true,
+   "failed_checks": [
+    "split: Flashlight runs are exactly sizes 16 and 4 x seeds 10 to 19, in order, no development seeds"
+   ]
+  }
+ ],
+ "recomputed": {
+  "exact_gain_k20": 5758.08084510466,
+  "s16_R": {
+   "mean": 0.9954933932423096,
+   "ci95": [
+    0.9861409088620793,
+    1.00484587762254
+   ],
+   "half_width": 0.009352484380230295,
+   "verdict": "inconclusive (CI half-width above the precision floor)",
+   "missed": 110,
+   "iterations": 190,
+   "median_ratio_on_missed": 0.7388569212510365,
+   "seeds_above_tree": {
+    "10": 0,
+    "20": 10
+   }
+  },
+  "s4_R": {
+   "mean": 0.9881232612054873,
+   "ci95": [
+    0.9674943346173203,
+    1.0087521877936545
+   ],
+   "half_width": 0.020628926588167104,
+   "verdict": "inconclusive (CI half-width above the precision floor)",
+   "missed": 158,
+   "iterations": 190,
+   "median_ratio_on_missed": 0.4878937843323192,
+   "seeds_above_tree": {
+    "10": 5,
+    "20": 8
+   }
+  },
+  "primary_endpoint": 0.9954933932423096
+ }
+}
