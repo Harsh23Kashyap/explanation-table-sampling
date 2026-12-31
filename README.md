@@ -1,5 +1,7 @@
 # The cost of sampling in Flashlight explanation tables on Adult
 
+[Study website](https://harsh23kashyap.github.io/explanation-table-sampling/)
+
 An explanation table summarizes a table with a binary outcome by a few patterns of fixed values and wildcards, chosen greedily by information gain. Flashlight, from "Explanation Tables" (El Gebaly, Feng, Golab, Korn and Srivastava, IEEE Data Engineering Bulletin 41(3), 2018), makes this faster by scoring only the patterns that match a small random sample. The authors release no code, so this project reimplements the method from Section 2 of the paper and measures what the sample costs.
 
 ## Question
