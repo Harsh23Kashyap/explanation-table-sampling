@@ -51,7 +51,7 @@ One table, 20 patterns rather than the paper's 50, 10 seeds per arm, natural log
 
 Our code is MIT (LICENSE). Data: UCI Adult, CC BY 4.0, not bundled. See DATA_AND_LICENSES.md and THIRD_PARTY_NOTICES.md.
 
-Written with AI assistance and checked by the author. This is an independent study, not affiliated with or endorsed by the paper's authors or their institutions.
+This is an independent study, not affiliated with or endorsed by the paper's authors or their institutions.
 
 ## Running the scripts from this repository
 
