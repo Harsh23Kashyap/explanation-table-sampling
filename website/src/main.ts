@@ -87,13 +87,18 @@ function renderChoices(d: Study): void {
   mk($("#seeds"), seeds, "seed", (v) => `Seed ${v}`);
 }
 
+const compactGainChart = matchMedia("(max-width: 760px)");
+
 function renderChart(d: Study, run: Run): void {
-  const W = 640, H = 320, L = 64, R = 16, T = 16, B = 44;
+  const compact = compactGainChart.matches;
+  const W = compact ? 258 : 640;
+  const H = 320, L = compact ? 54 : 64, R = 16, T = 16, B = 50;
   const maxG = 6000;
   const x = (k: number) => L + ((k - 1) / 19) * (W - L - R);
   const y = (g: number) => T + (1 - g / maxG) * (H - T - B);
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.classList.toggle("compact-gain", compact);
   svg.setAttribute("role", "img");
   const last = run.trace[Math.min(shown, 20) - 1];
   svg.setAttribute("aria-label", `Exact greedy reaches ${nf.format(d.exact[19].info_gain)} nats at 20 patterns; the selected run reaches ${nf.format(last.info_gain)} nats at ${last.k} patterns.`);
@@ -159,6 +164,7 @@ function update(d: Study): void {
   document.querySelectorAll<HTMLButtonElement>("[data-size]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.size) === run.sample_size)));
   document.querySelectorAll<HTMLButtonElement>("[data-seed]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.seed) === run.seed)));
   renderChart(d, run);
+  compactGainChart.onchange = () => renderChart(d, run);
   renderTable(d, run);
   renderCompare(d, run);
 }
