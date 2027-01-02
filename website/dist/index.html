@@ -18,6 +18,7 @@
 </style>
   <script type="module" crossorigin src="/explanation-table-sampling/assets/main-DeoQRB7o.js"></script>
   <link rel="stylesheet" crossorigin href="/explanation-table-sampling/assets/main-CgODnmwi.css">
+<style>.opening-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:0.2em}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,6 +33,7 @@
         <div class="lead-text">
           <p class="venue">An independent study of Explanation Tables, IEEE Data Engineering Bulletin, 2018</p>
           <h1>How much does Flashlight give up by searching only patterns seen in a 16-row sample?</h1>
+          <p><a class="opening-jump" href="#explorer">Open the run explorer</a></p>
           <p>An explanation table is a short list of patterns over categorical attributes, each with a count and the share of rows where the outcome holds. The paper builds these tables greedily, adding the pattern that most improves a maximum-entropy estimate of the outcome, and reports that on the Adult census table they carry more information about income than decision trees of the same size. Its Flashlight algorithm keeps the search cheap by only considering patterns that match rows of a small random sample.</p>
           <section class="headline" aria-labelledby="h-headline">
             <h2 id="h-headline">Our measurement on the full Adult table, 32,561 rows, 20 patterns</h2>
@@ -39,7 +41,6 @@
             <p>The interval half-width is 0.0094, above the 0.005 floor we sealed before the run, so the result is inconclusive: it neither confirms nor rules out a tie.</p>
             <p class="control">Control beside it: exact greedy over all 436,414 patterns reached 5,758 nats; the Flashlight mean was 5,732 nats.</p>
           </section>
-          <p><a class="action" href="#explorer">Open the run explorer</a></p>
         </div>
         <figure class="lead-example" aria-labelledby="h-example">
           <figcaption id="h-example">A saved pattern from the seed 10 run, full table</figcaption>
